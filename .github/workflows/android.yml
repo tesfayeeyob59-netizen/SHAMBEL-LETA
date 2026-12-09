@@ -1,4 +1,3 @@
-
 name: Build SHAMBEL LETA APK
 
 on:
@@ -9,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,10 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Set up Android SDKuses: android-actions/setup-android@v3uses: android-actions/setup-android@v3
-with:
-  cmdline-tools-version: '14742923'
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: '14742923'
+          packages: platform-tools
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
