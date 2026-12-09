@@ -24,7 +24,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Set up Android SDK
+      - name: Set up Android SDKuses: android-actions/setup-android@v3uses: android-actions/setup-android@v3
+with:
+  cmdline-tools-version: '14742923'
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK packages
